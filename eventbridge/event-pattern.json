@@ -1,0 +1,18 @@
+{
+  "source": [
+    "aws.cloudwatch"
+  ],
+  "detail-type": [
+    "CloudWatch Alarm State Change"
+  ],
+  "detail": {
+    "alarmName": [
+      "POC-EC2-HighCPU"
+    ],
+    "state": {
+      "value": [
+        "ALARM"
+      ]
+    }
+  }
+}

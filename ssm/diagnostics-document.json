@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "2.2",
+  "description": "Read-only Linux incident diagnostics",
+  "mainSteps": [
+    {
+      "action": "aws:runShellScript",
+      "name": "CollectDiagnostics",
+      "inputs": {
+        "timeoutSeconds": "30",
+        "runCommand": [
+          "echo '=== COLLECTION TIME ==='",
+          "date -u",
+          "echo '=== SYSTEM LOAD ==='",
+          "uptime",
+          "echo '=== TOP CPU PROCESSES ==='",
+          "top -b -d 1 -n 2 -w 120 | tail -n 20",
+          "ps -eo pid,comm,%cpu,%mem --sort=-%cpu | head -n 11",
+          "echo '=== MEMORY ==='",
+          "free -m",
+          "echo '=== FILESYSTEM ==='",
+          "df -h /",
+          "echo '=== NGINX STATUS ==='",
+          "systemctl is-active nginx || true"
+        ]
+      }
+    }
+  ]
+}

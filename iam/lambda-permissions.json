@@ -1,0 +1,57 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "Metrics",
+      "Effect": "Allow",
+      "Action": "cloudwatch:GetMetricData",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-1"
+        }
+      }
+    },
+    {
+      "Sid": "ReadPOCLogs",
+      "Effect": "Allow",
+      "Action": "logs:FilterLogEvents",
+      "Resource": [
+        "arn:aws:logs:us-east-1:REPLACE_ACCOUNT_ID:log-group:/poc/nginx/access:*",
+        "arn:aws:logs:us-east-1:REPLACE_ACCOUNT_ID:log-group:/poc/nginx/error:*"
+      ]
+    },
+    {
+      "Sid": "InvokeModel",
+      "Effect": "Allow",
+      "Action": "bedrock:InvokeModel",
+      "Resource": "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-lite-v1:0"
+    },
+    {
+      "Sid": "PublishReport",
+      "Effect": "Allow",
+      "Action": "sns:Publish",
+      "Resource": "arn:aws:sns:us-east-1:REPLACE_ACCOUNT_ID:POC-AI-Incident-Reports"
+    },
+    {
+      "Sid": "ExecuteDiagnostics",
+      "Effect": "Allow",
+      "Action": "ssm:SendCommand",
+      "Resource": [
+        "arn:aws:ssm:us-east-1:REPLACE_ACCOUNT_ID:document/POC-Linux-Incident-Diagnostics",
+        "arn:aws:ec2:us-east-1:REPLACE_ACCOUNT_ID:instance/REPLACE_INSTANCE_ID"
+      ]
+    },
+    {
+      "Sid": "ReadDiagnosticResults",
+      "Effect": "Allow",
+      "Action": "ssm:GetCommandInvocation",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-1"
+        }
+      }
+    }
+  ]
+}

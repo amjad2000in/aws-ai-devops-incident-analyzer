@@ -1,0 +1,211 @@
+{
+  "start": "-PT3H",
+  "periodOverride": "inherit",
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 0,
+      "width": 8,
+      "height": 5,
+      "properties": {
+        "title": "EC2 - CPU Utilization",
+        "view": "gauge",
+        "region": "us-east-1",
+        "metrics": [
+          [
+            "AWS/EC2",
+            "CPUUtilization",
+            "InstanceId",
+            "REPLACE_INSTANCE_ID"
+          ]
+        ],
+        "period": 60,
+        "stat": "Average",
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100
+          }
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 8,
+      "y": 0,
+      "width": 8,
+      "height": 5,
+      "properties": {
+        "title": "EC2 - Memory Utilization",
+        "view": "gauge",
+        "region": "us-east-1",
+        "metrics": [
+          [
+            "CWAgent",
+            "mem_used_percent",
+            "InstanceId",
+            "REPLACE_INSTANCE_ID"
+          ]
+        ],
+        "period": 60,
+        "stat": "Average",
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100
+          }
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 16,
+      "y": 0,
+      "width": 8,
+      "height": 5,
+      "properties": {
+        "title": "EC2 - Filesystem Utilization",
+        "view": "gauge",
+        "region": "us-east-1",
+        "metrics": [
+          [
+            "CWAgent",
+            "disk_used_percent",
+            "InstanceId",
+            "REPLACE_INSTANCE_ID",
+            "device",
+            "nvme0n1p1",
+            "fstype",
+            "xfs",
+            "path",
+            "/"
+          ]
+        ],
+        "period": 60,
+        "stat": "Average",
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100
+          }
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 5,
+      "width": 24,
+      "height": 7,
+      "properties": {
+        "title": "EC2 CPU Utilization - AI Incident Detection",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "metrics": [
+          [
+            "AWS/EC2",
+            "CPUUtilization",
+            "InstanceId",
+            "REPLACE_INSTANCE_ID"
+          ]
+        ],
+        "period": 60,
+        "stat": "Average",
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100
+          }
+        },
+        "annotations": {
+          "horizontal": [
+            {
+              "label": "High CPU Alarm Threshold",
+              "value": 80,
+              "color": "#d62728",
+              "fill": "none"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "alarm",
+      "x": 0,
+      "y": 12,
+      "width": 24,
+      "height": 3,
+      "properties": {
+        "title": "Incident Detection - Alarm Status",
+        "alarms": [
+          "arn:aws:cloudwatch:us-east-1:REPLACE_ACCOUNT_ID:alarm:POC-EC2-HighCPU"
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 15,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "AI Incident Analyzer - Lambda Invocations and Errors",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "metrics": [
+          [
+            "AWS/Lambda",
+            "Invocations",
+            "FunctionName",
+            "POC-AI-Incident-Analyzer"
+          ],
+          [
+            "AWS/Lambda",
+            "Errors",
+            "FunctionName",
+            "POC-AI-Incident-Analyzer"
+          ]
+        ],
+        "period": 60,
+        "stat": "Sum"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 15,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "AI Incident Analyzer - Execution Duration",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "metrics": [
+          [
+            "AWS/Lambda",
+            "Duration",
+            "FunctionName",
+            "POC-AI-Incident-Analyzer",
+            {
+              "stat": "Average",
+              "label": "Average Duration"
+            }
+          ],
+          [
+            "AWS/Lambda",
+            "Duration",
+            "FunctionName",
+            "POC-AI-Incident-Analyzer",
+            {
+              "stat": "Maximum",
+              "label": "Maximum Duration"
+            }
+          ]
+        ],
+        "period": 60,
+        "stat": "Average"
+      }
+    }
+  ]
+}

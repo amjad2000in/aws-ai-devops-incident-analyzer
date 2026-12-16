@@ -1,0 +1,12 @@
+{
+  "INSTANCE_ID": "REPLACE_INSTANCE_ID",
+  "INSTANCE_NAME": "poc-web-server-01",
+  "SNS_TOPIC_ARN": "arn:aws:sns:us-east-1:REPLACE_ACCOUNT_ID:POC-AI-Incident-Reports",
+  "MODEL_ID": "amazon.nova-lite-v1:0",
+  "ALARM_NAME": "POC-EC2-HighCPU",
+  "SSM_DOCUMENT": "POC-Linux-Incident-Diagnostics",
+  "FILESYSTEM_DEVICE": "nvme0n1p1",
+  "FILESYSTEM_TYPE": "xfs",
+  "ACCESS_LOG_GROUP": "/poc/nginx/access",
+  "ERROR_LOG_GROUP": "/poc/nginx/error"
+}
